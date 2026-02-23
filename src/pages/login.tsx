@@ -15,10 +15,8 @@ const Login = () => {
     try {
       const data = await authService.login(email, password);
 
-      // save access token (NOT HttpOnly)
       cookies.set("access_token", data.accessToken, 1);
 
-      // save user in redux
       dispatch(setUser(data.user));
 
       window.location.href = "/dashboard";
